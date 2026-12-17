@@ -1,6 +1,10 @@
 package com.equiprent.common.exception;
 
 import java.net.URI;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -9,6 +13,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
@@ -40,6 +46,40 @@ public class GlobalExceptionHandler
         );
     }
 
+    // Handle request DTO validation failures - 400
+    @Override
+    protected ResponseEntity<Object> handleMethodArgumentNotValid(
+            MethodArgumentNotValidException ex,
+            HttpHeaders headers,
+            HttpStatusCode status,
+            WebRequest request) {
+
+        Map<String, List<String>> fieldErrors =
+                new LinkedHashMap<>();
+
+        for (FieldError fieldError :
+                ex.getBindingResult().getFieldErrors()) {
+
+            String field = fieldError.getField();
+            String message = fieldError.getDefaultMessage();
+
+            fieldErrors
+                    .computeIfAbsent(field, key -> new ArrayList<>())
+                    .add(message != null ? message : "Invalid value.");
+        }
+
+        ProblemDetail problemDetail = buildProblem(
+                status,
+                "Request validation failed."
+        );
+
+        problemDetail.setProperty("fieldErrors", fieldErrors);
+
+        return handleExceptionInternal(
+                ex, problemDetail, headers, status, request
+        );
+    }
+
     // Handle missing resources - 404
     @ExceptionHandler(ResourceNotFoundException.class)
     public ProblemDetail handleResourceNotFoundException(
@@ -51,7 +91,7 @@ public class GlobalExceptionHandler
         );
     }
 
-    // Handle invalid requests - 400
+    // Handle invalid business requests - 400
     @ExceptionHandler(BadRequestException.class)
     public ProblemDetail handleBadRequestException(
             BadRequestException ex) {
