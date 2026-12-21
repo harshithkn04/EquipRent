@@ -11,6 +11,7 @@ import javax.crypto.spec.SecretKeySpec;
 import java.time.Duration;
 import java.util.Arrays;
 import java.util.Base64;
+import java.time.Clock;
 
 @Configuration(proxyBeanMethods = false)
 @EnableConfigurationProperties(JwtProperties.class)
@@ -20,7 +21,10 @@ public class JwtConfiguration {
 
     private static final Duration MAX_ACCESS_TOKEN_TTL =
             Duration.ofHours(1);
-
+    @Bean
+    public Clock jwtClock() {
+        return Clock.systemUTC();
+    }
     @Bean
     public SecretKey jwtSigningKey(JwtProperties properties) {
 
