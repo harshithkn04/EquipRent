@@ -98,6 +98,21 @@ public class User {
         this.updatedAt = Instant.now();
     }
 
+    public void updateName(String name) { this.name = Objects.requireNonNull(name); }
+
+    public void updatePhone(String phone) {
+        if (!Objects.equals(this.phone, phone)) {
+            this.phone = phone;
+            this.phoneVerified = false;
+        }
+    }
+    public void replacePassword(String passwordHash) { this.passwordHash = Objects.requireNonNull(passwordHash); }
+    public void verifyEmail() { this.emailVerified = true; }
+    public void verifyPhone() {
+        if (phone == null) throw new IllegalStateException("Phone is missing");
+        this.phoneVerified = true;
+    }
+
     public Long getId() {
         return id;
     }

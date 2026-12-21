@@ -34,3 +34,6 @@ build/
 
 /database-local.properties
 /jwt-local.properties
+/oauth-local.properties
+/.equiprent-demo/
+/.equiprent-avatars/

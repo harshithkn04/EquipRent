@@ -41,7 +41,7 @@ class RequestValidationTest {
                 }
                 """;
 
-        mockMvc.perform(post("/test/validation").with(csrf())
+        mockMvc.perform(post("/api/v1/test/validation").with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(request))
                 .andExpect(status().isBadRequest())
@@ -57,7 +57,7 @@ class RequestValidationTest {
                 .andExpect(jsonPath("$.detail")
                         .value("Request validation failed."))
                 .andExpect(jsonPath("$.instance")
-                        .value("/test/validation"))
+                        .value("/api/v1/test/validation"))
                 .andExpect(jsonPath("$.trace").doesNotExist());
     }
 
@@ -71,7 +71,7 @@ class RequestValidationTest {
                 }
                 """;
 
-        mockMvc.perform(post("/test/validation").with(csrf())
+        mockMvc.perform(post("/api/v1/test/validation").with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(request))
                 .andExpect(status().isOk())
@@ -83,7 +83,7 @@ class RequestValidationTest {
     @RestController
     static class TestController {
 
-        @PostMapping("/test/validation")
+        @PostMapping("/api/v1/test/validation")
         public ValidationRequest validate(
                 @Valid @RequestBody ValidationRequest request) {
 

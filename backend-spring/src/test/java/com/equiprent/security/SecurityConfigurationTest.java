@@ -38,7 +38,7 @@ class SecurityConfigurationTest {
     void shouldRejectUnauthenticatedAccessToUserProfile()
             throws Exception {
 
-        mockMvc.perform(get("/api/v1/users/me"))
+        mockMvc.perform(get("/api/v1/security-test/profile"))
                 .andExpect(status().isUnauthorized())
                 .andExpect(content().contentTypeCompatibleWith(
                         MediaType.APPLICATION_PROBLEM_JSON))
@@ -48,7 +48,7 @@ class SecurityConfigurationTest {
                 .andExpect(jsonPath("$.detail").value(
                         "Authentication is required to access this resource."))
                 .andExpect(jsonPath("$.instance").value(
-                        "/api/v1/users/me"))
+                        "/api/v1/security-test/profile"))
                 .andExpect(jsonPath("$.trace").doesNotExist());
     }
 
@@ -57,7 +57,7 @@ class SecurityConfigurationTest {
     void shouldAllowAuthenticatedUserToAccessOwnProfile()
             throws Exception {
 
-        mockMvc.perform(get("/api/v1/users/me"))
+        mockMvc.perform(get("/api/v1/security-test/profile"))
                 .andExpect(status().isOk());
     }
 
@@ -93,7 +93,7 @@ class SecurityConfigurationTest {
     @RestController
     static class TestController {
 
-        @GetMapping("/api/v1/users/me")
+        @GetMapping("/api/v1/security-test/profile")
         public String getProfile() {
             return "User profile";
         }

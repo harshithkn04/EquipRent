@@ -599,3 +599,13 @@ Tests shall use isolated database environments.
 This document describes the proposed logical design.
 Exact SQL definitions, data types and constraints
 will be finalized as each module is implemented.
+
+## Phase 4 migration V3
+
+V3 adds auth_sessions (UUID id, user_id, expiry, revocation, creation),
+refresh_tokens (user and session FKs, unique SHA-256 hash, expiry/revocation/creation),
+verification_tokens (purpose/hashed token, expiry, consumed timestamp, attempts, creation)
+and user_identities (provider-subject uniqueness and user-provider uniqueness).
+No previous migration is modified. Refresh and challenge records use parameterized JDBC
+with transactional user/session locking; user and profile entities remain JPA-managed.
+See PHASE4_IMPLEMENTATION.md for lifecycle and cleanup decisions.

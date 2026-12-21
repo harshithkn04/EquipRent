@@ -113,12 +113,34 @@ public class GlobalExceptionHandler
         );
     }
 
+    @ExceptionHandler(UnauthorizedException.class)
+    public ProblemDetail handleUnauthorized(UnauthorizedException ex) {
+        return buildProblem(HttpStatus.UNAUTHORIZED, ex.getMessage());
+    }
+
+    @ExceptionHandler(TooManyRequestsException.class)
+    public ProblemDetail handleRateLimit(TooManyRequestsException ex) {
+        return buildProblem(HttpStatus.TOO_MANY_REQUESTS, ex.getMessage());
+    }
+
+    @ExceptionHandler(org.springframework.security.access.AccessDeniedException.class)
+    public ProblemDetail handleAccessDenied(org.springframework.security.access.AccessDeniedException ex) {
+        return buildProblem(HttpStatus.FORBIDDEN, "You do not have permission to access this resource.");
+    }
+
+    @Override
+    protected ResponseEntity<Object> handleHttpMessageNotReadable(
+            org.springframework.http.converter.HttpMessageNotReadableException ex,
+            HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        return handleExceptionInternal(ex, buildProblem(status, "Invalid request body."), headers, status, request);
+    }
+
     // Handle unexpected server errors - 500
     @ExceptionHandler(Exception.class)
     public ProblemDetail handleUnexpectedException(Exception ex) {
 
         LOGGER.error(
-                "Unexpected error while processing request", ex
+                "Unexpected error while processing request: {}", ex.getClass().getSimpleName()
         );
 
         return buildProblem(

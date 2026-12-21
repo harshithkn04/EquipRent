@@ -41,6 +41,10 @@ public class JwtAccessTokenService {
             Long userId,
             UserRole role) {
 
+        return generateAccessToken(userId, role, null);
+    }
+
+    public String generateAccessToken(Long userId, UserRole role, String sessionId) {
         if (userId == null || userId <= 0) {
 
             throw new IllegalArgumentException(
@@ -62,7 +66,7 @@ public class JwtAccessTokenService {
                 properties.accessTokenTtl()
         );
 
-        JwtClaimsSet claims = JwtClaimsSet.builder()
+        JwtClaimsSet.Builder claims = JwtClaimsSet.builder()
                 .issuer(properties.issuer())
                 .subject(userId.toString())
                 .audience(List.of(properties.audience()))
@@ -71,8 +75,8 @@ public class JwtAccessTokenService {
                 .expiresAt(expiresAt)
                 .id(UUID.randomUUID().toString())
                 .claim("roles", List.of(role.name()))
-                .claim("token_use", "access")
-                .build();
+                .claim("token_use", "access");
+        if (sessionId != null) claims.claim("sid", sessionId);
 
         JwsHeader header = JwsHeader
                 .with(MacAlgorithm.HS256)
@@ -80,7 +84,7 @@ public class JwtAccessTokenService {
                 .build();
 
         return jwtEncoder.encode(
-                JwtEncoderParameters.from(header, claims)
+                JwtEncoderParameters.from(header, claims.build())
         ).getTokenValue();
     }
 }

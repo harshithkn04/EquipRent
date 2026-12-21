@@ -508,3 +508,10 @@ The documentation shall describe:
 
 All APIs listed in this specification are planned
 until implemented and successfully verified.
+
+## Phase 4 implementation supplement
+
+See [Phase 4 implementation and API contracts](PHASE4_IMPLEMENTATION.md) for login,
+session-bound JWT, refresh rotation, logout, profile/avatar, password, verification and Google
+code-exchange contracts introduced in this update. Other marketplace endpoints remain planned.
+The supplement records verification requirements and demo/production boundaries.

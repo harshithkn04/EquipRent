@@ -27,7 +27,7 @@ class BusinessExceptionHandlerTest {
     @Test
     void shouldHandleResourceNotFoundException() throws Exception {
         assertProblemDetails(
-                "/test/resource-not-found",
+                "/api/v1/test/resource-not-found",
                 404,
                 "Not Found",
                 "Equipment not found."
@@ -37,7 +37,7 @@ class BusinessExceptionHandlerTest {
     @Test
     void shouldHandleBadRequestException() throws Exception {
         assertProblemDetails(
-                "/test/bad-request",
+                "/api/v1/test/bad-request",
                 400,
                 "Bad Request",
                 "Invalid rental dates."
@@ -47,7 +47,7 @@ class BusinessExceptionHandlerTest {
     @Test
     void shouldHandleResourceConflictException() throws Exception {
         assertProblemDetails(
-                "/test/resource-conflict",
+                "/api/v1/test/resource-conflict",
                 409,
                 "Conflict",
                 "Equipment is already booked."
@@ -57,7 +57,7 @@ class BusinessExceptionHandlerTest {
 void shouldHandleUnexpectedExceptionSafely() throws Exception {
 
     assertProblemDetails(
-            "/test/unexpected-error",
+            "/api/v1/test/unexpected-error",
             500,
             "Internal Server Error",
             "An unexpected error occurred. Please try again later."
@@ -85,26 +85,26 @@ void shouldHandleUnexpectedExceptionSafely() throws Exception {
     @RestController
     static class TestController {
 
-        @GetMapping("/test/resource-not-found")
+        @GetMapping("/api/v1/test/resource-not-found")
         public void resourceNotFound() {
             throw new ResourceNotFoundException(
                     "Equipment not found.");
         }
 
-        @GetMapping("/test/bad-request")
+        @GetMapping("/api/v1/test/bad-request")
         public void badRequest() {
             throw new BadRequestException(
                     "Invalid rental dates.");
         }
 
-        @GetMapping("/test/unexpected-error")
+        @GetMapping("/api/v1/test/unexpected-error")
 public void unexpectedError() {
     throw new IllegalStateException(
             "Internal diagnostic details must not be exposed."
     );
 }
 
-        @GetMapping("/test/resource-conflict")
+        @GetMapping("/api/v1/test/resource-conflict")
         public void resourceConflict() {
             throw new ResourceConflictException(
                     "Equipment is already booked.");

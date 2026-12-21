@@ -88,6 +88,11 @@ public class UserProfile {
         this.updatedAt = Instant.now();
     }
 
+    public void updateDetails(String bio, String city, String locality) {
+        this.bio=bio; this.city=city; this.locality=locality;
+    }
+    public void updateImage(String url) { this.profileImageUrl=url; }
+
     public Long getId() {
         return id;
     }
