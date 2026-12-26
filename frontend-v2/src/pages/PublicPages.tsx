@@ -276,25 +276,21 @@ export function HowItWorksPage() {
 
 /* Authentication page foundations */
 
-export function LoginPage() {
+export function ForgotPasswordPage() {
   return (
     <PageIntro
-      title="Sign in"
-      description="Good to see you again!"
+      title="Forgot password"
+      description="Let's help you regain access to your EquipRent account."
     >
-      <p className="text-muted">
-        New to EquipRent?{' '}
-
-        <Link
-          to="/register"
-          className="
-            font-semibold text-brand-700
-            hover:underline
-          "
-        >
-          Create an account
-        </Link>
-      </p>
+      <Link
+        to="/login"
+        className="
+          font-semibold text-brand-700
+          hover:underline
+        "
+      >
+        Back to sign in
+      </Link>
     </PageIntro>
   )
 }

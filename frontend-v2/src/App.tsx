@@ -1,13 +1,14 @@
 import { Route, Routes } from 'react-router'
 import { AppLayout } from './components/layout/AppLayout'
+import { LoginPage } from './pages/auth/LoginPage'
 
 import {
   HomePage,
   EquipmentPage,
   HowItWorksPage,
-  LoginPage,
   RegisterPage,
   ListEquipmentPage,
+  ForgotPasswordPage,
   NotFoundPage,
 } from './pages/PublicPages'
 
@@ -39,6 +40,11 @@ function App() {
         <Route
           path="register"
           element={<RegisterPage />}
+        />
+
+        <Route
+          path="forgot-password"
+          element={<ForgotPasswordPage />}
         />
 
         <Route
