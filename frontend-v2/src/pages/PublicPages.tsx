@@ -285,7 +285,7 @@ export function ForgotPasswordPage() {
       <Link
         to="/login"
         className="
-          font-semibold text-brand-700
+          font-semibold text-brand-7005
           hover:underline
         "
       >
@@ -304,19 +304,7 @@ export function RegisterPage() {
         One account to rent and host.
       "
     >
-      <p className="text-muted">
-        Already have an account?{' '}
-
-        <Link
-          to="/login"
-          className="
-            font-semibold text-brand-700
-            hover:underline
-          "
-        >
-          Sign in
-        </Link>
-      </p>
+     
     </PageIntro>
   )
 }

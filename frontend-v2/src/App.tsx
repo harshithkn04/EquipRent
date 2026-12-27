@@ -1,12 +1,15 @@
 import { Route, Routes } from 'react-router'
+
 import { AppLayout } from './components/layout/AppLayout'
+
 import { LoginPage } from './pages/auth/LoginPage'
+
+import { RegisterPage } from './pages/auth/RegisterPage'
 
 import {
   HomePage,
   EquipmentPage,
   HowItWorksPage,
-  RegisterPage,
   ListEquipmentPage,
   ForgotPasswordPage,
   NotFoundPage,
